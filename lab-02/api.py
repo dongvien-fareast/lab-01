@@ -2,6 +2,7 @@ from flask import Flask, request, jsonify
 from cipher.caesar import CaesarCipher
 from cipher.vigenere import VigenereCipher
 from cipher.railfence import RailFenceCipher
+from cipher.playfair import PlayFairCipher
 app = Flask(__name__)
 
 #CAESAR CIPHER ALGORITHM
@@ -48,6 +49,26 @@ def railfence_encrypt():
 def railfence_decrypt():
     data = request.json
     return jsonify({'decrypted_text': railfence_cipher.rail_fence_decrypt(data['cipher_text'], int(data['key']))})
+
+#PLAYFAIR CIPHER ALOGORITHM
+playfair_cipher = PlayFairCipher()
+
+@app.route('/api/playfair/creatematrix', methods=['POST'])
+def playfair_creatematrix():
+    data = request.json
+    return jsonify({"playfair_matrix": playfair_cipher.create_playfair_matrix(data['key'])})
+
+@app.route('/api/playfair/encrypt', methods=['POST'])
+def playfair_encrypt():
+    data = request.json
+    matrix = playfair_cipher.create_playfair_matrix(data['key'])
+    return jsonify({'encrypted_text': playfair_cipher.playfair_encrypt(data['plain_text'], matrix)})
+
+@app.route('/api/playfair/decrypt', methods=['POST'])
+def playfair_decrypt():
+    data = request.json
+    matrix = playfair_cipher.create_playfair_matrix(data['key'])
+    return jsonify({'decrypted_text': playfair_cipher.playfair_decrypt(data['cipher_text'], matrix)})
 
 #main function
 if __name__ == "__main__":
