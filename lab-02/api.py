@@ -3,6 +3,7 @@ from cipher.caesar import CaesarCipher
 from cipher.vigenere import VigenereCipher
 from cipher.railfence import RailFenceCipher
 from cipher.playfair import PlayFairCipher
+from cipher.transposition import TranspositionCipher
 app = Flask(__name__)
 
 #CAESAR CIPHER ALGORITHM
@@ -69,6 +70,19 @@ def playfair_decrypt():
     data = request.json
     matrix = playfair_cipher.create_playfair_matrix(data['key'])
     return jsonify({'decrypted_text': playfair_cipher.playfair_decrypt(data['cipher_text'], matrix)})
+
+#TRANSPOSITION CIPHER ALOGORITHM
+transposition_cipher = TranspositionCipher()
+
+@app.route('/api/transposition/encrypt', methods=['POST'])
+def transposition_encrypt():
+    data = request.json
+    return jsonify({'encrypted_text': transposition_cipher.encrypt(data.get('plain_text'), int(data.get('key')))})
+
+@app.route('/api/transposition/decrypt', methods=['POST'])
+def transposition_decrypt():
+    data = request.json
+    return jsonify({'decrypted_text': transposition_cipher.decrypt(data.get('cipher_text'), int(data.get('key')))})
 
 #main function
 if __name__ == "__main__":
