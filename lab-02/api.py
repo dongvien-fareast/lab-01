@@ -1,6 +1,7 @@
 from flask import Flask, request, jsonify
 from cipher.caesar import CaesarCipher
 from cipher.vigenere import VigenereCipher
+from cipher.railfence import RailFenceCipher
 app = Flask(__name__)
 
 #CAESAR CIPHER ALGORITHM
@@ -34,6 +35,19 @@ def vigenere_encrypt():
 def vigenere_decrypt():
     data = request.json
     return jsonify({'decrypted_text': vigenere_cipher.vigenere_decrypt(data['cipher_text'], data['key'])})
+
+#RAILFENCE CIPHER ALGORITHM
+railfence_cipher = RailFenceCipher()
+
+@app.route('/api/railfence/encrypt', methods=['POST'])
+def railfence_encrypt():
+    data = request.json
+    return jsonify({'encrypted_text': railfence_cipher.rail_fence_encrypt(data['plain_text'], int(data['key']))})
+
+@app.route('/api/railfence/decrypt', methods=['POST'])
+def railfence_decrypt():
+    data = request.json
+    return jsonify({'decrypted_text': railfence_cipher.rail_fence_decrypt(data['cipher_text'], int(data['key']))})
 
 #main function
 if __name__ == "__main__":
