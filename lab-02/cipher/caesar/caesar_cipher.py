@@ -1,8 +1,8 @@
 from cipher.caesar import ALPHABET
 
 class CaesarCipher:
-    def _init_(self):
-        self.alphabet = ALPHABET
+    def __init__(self):
+        self.alphabet = "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
 
     def encrypt_text(self, text: str, key: int) -> str:
         alphabet_len = len(self.alphabet)
